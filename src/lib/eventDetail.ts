@@ -21,7 +21,10 @@ export interface DetailArtist {
 /** Full event detail for the detail page. */
 export interface EventDetail {
   title: string;
+  /** Italian date in dd/mm/yyyy format. */
   date: string;
+  /** English date in mm/dd/yyyy format. */
+  dateEn: string;
   description: string;
   flyer: string;
   /** [latitude, longitude] if the event has coordinates. */
@@ -109,6 +112,12 @@ export async function getEventBySlug(slug: string): Promise<EventDetail | null> 
       item.date.slice(8, 10) +
       '/' +
       item.date.slice(5, 7) +
+      '/' +
+      item.date.slice(0, 4),
+    dateEn:
+      item.date.slice(5, 7) +
+      '/' +
+      item.date.slice(8, 10) +
       '/' +
       item.date.slice(0, 4),
     description: item.description ? await marked.parse(item.description) : '',
